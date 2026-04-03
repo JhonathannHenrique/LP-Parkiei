@@ -363,18 +363,21 @@ h1, h2, h3, h4 {
 
 .map-placeholder {
   height: 400px;
-  background-color: #161920;
+  background-color: #0f1115; /* Cor de fundo escuro pro mar de asfalto */
   border-radius: 12px;
   position: relative;
   overflow: hidden;
-  background-image: 
-    radial-gradient(circle at 100% 150%, #161920 24%, #1a1d24 25%, #1a1d24 28%, #161920 29%, #161920 36%, #1a1d24 36%, #1a1d24 40%, transparent 40%, transparent),
-    radial-gradient(circle at 0    150%, #161920 24%, #1a1d24 25%, #1a1d24 28%, #161920 29%, #161920 36%, #1a1d24 36%, #1a1d24 40%, transparent 40%, transparent),
-    radial-gradient(circle at 50%  100%, #1a1d24 10%, #161920 11%, #161920 23%, #1a1d24 24%, #1a1d24 30%, #161920 31%, #161920 43%, #1a1d24 44%, #1a1d24 50%, #161920 51%, #161920 63%, #1a1d24 64%, #1a1d24 71%, transparent 71%, transparent),
-    radial-gradient(circle at 100% 50%, #1a1d24 5%, #161920 6%, #161920 15%, #1a1d24 16%, #1a1d24 20%, #161920 21%, #161920 30%, #1a1d24 31%, #1a1d24 35%, #161920 36%, #161920 45%, #1a1d24 46%, #1a1d24 49%, transparent 50%, transparent),
-    radial-gradient(circle at 0    50%, #1a1d24 5%, #161920 6%, #161920 15%, #1a1d24 16%, #1a1d24 20%, #161920 21%, #161920 30%, #1a1d24 31%, #1a1d24 35%, #161920 36%, #161920 45%, #1a1d24 46%, #1a1d24 49%, transparent 50%, transparent);
-  background-size: 100px 50px;
-  opacity: 0.6;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.map-svg-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Não atrapalha os cliques nos pins */
+  z-index: 1;
 }
 
 .pulse-marker {
@@ -382,19 +385,43 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
 }
 
-.user-location {
-  width: 40px;
-  height: 40px;
-  background-color: #3498db;
+.env-gps-marker {
+  width: 44px;
+  height: 44px;
+  background-color: white;
   border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
-  animation: pulse-blue 2s infinite;
-  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 0 4px rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pulse-gps-blue 2s infinite;
+}
+
+/* Criando o triângulo da seta do GPS com CSS */
+.gps-arrow {
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 22px solid #0088ff;
+  border-radius: 2px;
+  transform: rotate(0deg); 
+  margin-top: -4px; /* Centering the pointing part */
+  position: relative;
+}
+.gps-arrow::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: -10px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 12px solid white; /* Cria o "recorte" na base da seta */
 }
 
 .parking-spot {
@@ -402,7 +429,7 @@ h1, h2, h3, h4 {
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
 }
 
 .parking-spot.free {
@@ -416,9 +443,135 @@ h1, h2, h3, h4 {
   color: white;
 }
 
-.spot-1 { top: 30%; left: 30%; animation-delay: 0.2s;}
-.spot-2 { top: 70%; left: 60%; animation-delay: 0.5s;}
-.spot-3 { top: 20%; left: 70%; }
+/* Atualizamos as posições para casar perfeitamente com a Rota no SVG do mapa */
+.spot-user { top: 76%; left: 60%; transform: translate(-50%, -50%); } /* 300, 320 na proporção */
+.spot-1 { top: 20%; left: 36%; transform: translate(-50%, -50%); animation-delay: 0.2s;} /* Fim da rota: 180, 80 */
+.spot-2 { top: 60%; left: 16%; transform: translate(-50%, -50%); animation-delay: 0.5s;}
+.spot-3 { top: 30%; left: 80%; transform: translate(-50%, -50%); }
+
+@keyframes pulse-gps-blue {
+  0% { box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 0 0 rgba(0, 136, 255, 0.4); }
+  70% { box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 0 15px rgba(0, 136, 255, 0); }
+  100% { box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 0 0 rgba(0, 136, 255, 0); }
+}
+
+/* =========================================
+   MODAL & FORM
+   ========================================= */
+.modal {
+  display: none; 
+  position: fixed; 
+  z-index: 2000; 
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  background-color: rgba(0, 0, 0, 0.7); 
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.modal.show {
+  display: flex;
+  opacity: 1;
+}
+
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  padding: 3rem 2rem;
+  transform: translateY(-20px);
+  transition: transform var(--transition-normal);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color); /* Matches glass-card borders */
+}
+
+.modal.show .modal-content {
+  transform: translateY(0);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: var(--text-muted);
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.close-modal:hover {
+  color: var(--danger);
+}
+
+.modal-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.modal-subtitle {
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.form-msg {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-height: 20px;
+}
+
+.msg-success {
+  color: var(--success);
+}
+
+.msg-error {
+  color: var(--danger);
+}
 
 @keyframes pulse-blue {
   0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
@@ -636,6 +789,78 @@ h1, h2, h3, h4 {
   margin-top: 1rem;
   max-width: 300px;
   font-size: 0.9rem;
+}
+
+.footer-heading {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+}
+
+.mt-4 {
+  margin-top: 2rem !important;
+}
+
+/* Social link do Instagram */
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: color var(--transition-fast);
+}
+
+.social-link:hover {
+  color: #E1306C; /* Cor brand do Instagram */
+}
+
+.social-link i {
+  font-size: 1.5rem;
+}
+
+/* Card Badge da Google Play */
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  transition: all var(--transition-fast);
+}
+
+.store-badge:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.store-badge i {
+  font-size: 28px;
+}
+
+.store-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-subtitle {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: #a0a0a0;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.store-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .footer-bottom {

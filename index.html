@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parkiei</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="Favicon.png">
+
     <meta name="description"
         content="O sistema WEB e APP Parkiei ajuda você a encontrar vagas de estacionamento livres perto da sua localização ou do seu destino. A solução definitiva para o congestionamento na cidade.">
 
@@ -16,6 +20,9 @@
 
     <!-- Script do Google Model Viewer para arquivos .glb -->
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <!-- Biblioteca Phosphor Icons (Para exibir os ícones do Google Play, Instagram, Carros e UI) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -49,8 +56,8 @@
             <div class="container hero-container grid-2-col">
                 <div class="hero-content animate-on-scroll">
                     <div class="badge">A Revolução da Mobilidade</div>
-                    <h1 class="hero-title">Chegue ao seu destino.<br><span class="text-gradient">Sem stress com
-                            estacionamento.</span></h1>
+                    <h1 class="hero-title">Chegue ao seu destino.<br><span class="text-gradient">Sem stress e com
+                            estacionamento garantido.</span></h1>
                     <p class="hero-subtitle">
                         O Parkiei é um sistema inovador que mapeia vagas livres em tempo real. Veja opções do mais
                         próximo ao mais distante, ou encontre vagas perto do seu destino final.
@@ -79,18 +86,65 @@
                             <div class="mockup-dot red"></div>
                             <div class="mockup-dot yellow"></div>
                             <div class="mockup-dot green"></div>
-                            <div class="mockup-title">Parkiei Web App</div>
+                            <div class="mockup-title">Parkiei Map</div>
                         </div>
                         <div class="mockup-body">
                             <div class="map-placeholder">
-                                <div class="pulse-marker user-location">
-                                    <i class="ph-fill ph-user"></i>
+                                <!-- Fundo de Mapa com Ruas e Rota GPS desenhados em SVG -->
+                                <svg class="map-svg-bg" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <filter id="route-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                            <feGaussianBlur stdDeviation="4" result="blur" />
+                                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                        </filter>
+                                        <linearGradient id="route-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#0088ff" />
+                                            <stop offset="100%" stop-color="#00e5ff" />
+                                        </linearGradient>
+                                        <linearGradient id="traffic-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                                            <stop offset="0%" stop-color="#ff3b30" />
+                                            <stop offset="100%" stop-color="#ff9500" />
+                                        </linearGradient>
+                                    </defs>
+
+                                    <!-- Grid de Ruas Secundárias -->
+                                    <g stroke="#1c202a" stroke-width="8" stroke-linecap="round">
+                                        <line x1="20" y1="50" x2="480" y2="50" />
+                                        <line x1="20" y1="150" x2="480" y2="150" />
+                                        <line x1="20" y1="250" x2="480" y2="250" />
+                                        <line x1="20" y1="350" x2="480" y2="350" />
+                                        <line x1="80" y1="20" x2="80" y2="380" />
+                                        <line x1="180" y1="20" x2="180" y2="380" />
+                                        <line x1="420" y1="20" x2="420" y2="380" />
+                                    </g>
+
+                                    <!-- Avenidas Principais -->
+                                    <g stroke="#232833" stroke-width="18" stroke-linecap="round">
+                                        <line x1="300" y1="0" x2="300" y2="400" />
+                                        <line x1="0" y1="250" x2="500" y2="250" />
+                                    </g>
+
+                                    <!-- Linha do Caminho (Rota GPS) -->
+                                    <path d="M 300 320 
+                                             L 300 150 
+                                             L 180 150 
+                                             L 180 80" fill="none" stroke="url(#route-gradient)" stroke-width="10"
+                                        stroke-linejoin="round" stroke-linecap="round" filter="url(#route-glow)" />
+
+                                    <!-- Trecho de Trânsito no Caminho (Laranja/Vermelho igual app real) -->
+                                    <path d="M 300 230 L 300 190" fill="none" stroke="url(#traffic-gradient)"
+                                        stroke-width="10" stroke-linecap="round" />
+                                </svg>
+
+                                <div class="pulse-marker env-gps-marker user-location spot-user">
+                                    <div class="gps-arrow"></div>
                                 </div>
                                 <div class="pulse-marker parking-spot free spot-1">
-                                    <span>Livre (150m)</span>
+                                    <span>Livre (70m)</span>
                                 </div>
                                 <div class="pulse-marker parking-spot free spot-2">
-                                    <span>Livre (300m)</span>
+                                    <span>Livre (250m)</span>
                                 </div>
                                 <div class="pulse-marker parking-spot occupied spot-3">
                                     <span>Ocupado</span>
@@ -115,7 +169,7 @@
                 <div class="features-grid">
                     <div class="feature-card glass-card animate-on-scroll delay-1">
                         <div class="feature-icon">
-                            <i class="ph ph-radar"></i>
+                            <i class="ph-fill ph-target"></i>
                         </div>
                         <h3 class="feature-title">Busca por Raio</h3>
                         <p class="feature-text">Encontre vagas livres ordenadas da mais próxima à mais distante da sua
@@ -148,14 +202,9 @@
             <div class="tech-visual-bg">
                 <!-- Modelo 3D Local (.glb) -->
                 <div class="model-viewer-wrapper">
-                    <model-viewer src="modelagem3D.glb" 
-                                  auto-rotate 
-                                  camera-controls 
-                                  shadow-intensity="1" 
-                                  environment-image="neutral" 
-                                  exposure="1" 
-                                  disable-zoom
-                                  style="width: 100%; height: 100%; background-color: transparent; outline: none;">
+                    <model-viewer src="modelagem3D.glb" auto-rotate camera-controls shadow-intensity="1"
+                        environment-image="neutral" exposure="1" disable-zoom
+                        style="width: 100%; height: 100%; background-color: transparent; outline: none;">
                     </model-viewer>
                 </div>
                 <div class="tech-bg-overlay"></div>
@@ -199,7 +248,7 @@
                         mais inteligente.</p>
                     <div class="cta-buttons">
                         <a href="#" class="btn btn-primary btn-large">Acessar Web App</a>
-                        <a href="#" class="btn btn-secondary btn-large">Falar com Consultor</a>
+                        <button id="btn-consultor" class="btn btn-secondary btn-large">Falar com Consultor</button>
                     </div>
                 </div>
             </div>
@@ -215,7 +264,25 @@
                         <img src="logo.jpeg" alt="Parkiei Logo" class="logo-img">
                     </a>
                     <p class="footer-description">A solução inovadora para gestão e localização de vagas de
-                        estacionamento utilizando tecnologia de baixo custo.</p>
+                        estacionamento utilizando tecnologia e baixo custo.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h3 class="footer-heading">Conecte-se</h3>
+                    <a href="https://instagram.com/parki.ei" target="_blank" rel="noopener noreferrer"
+                        class="social-link">
+                        <i class="ph ph-instagram-logo"></i>
+                        <span>Instagram Oficial</span>
+                    </a>
+
+                    <h3 class="footer-heading mt-4">Baixe o App</h3>
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="store-badge">
+                        <i class="ph-fill ph-google-play-logo"></i>
+                        <div class="store-info">
+                            <span class="store-subtitle">DISPONÍVEL NO</span>
+                            <span class="store-title">Google Play</span>
+                        </div>
+                    </a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -226,7 +293,39 @@
 
     <script src="main.js"></script>
 
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title">Fale com um Consultor</h2>
+            <p class="modal-subtitle">Preencha os dados abaixo e entraremos em contato rapidamente.</p>
+            <form id="lead-form">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="box">
+                <input type="hidden" name="_subject" value="🎯 Novo Lead - Parkiei">
 
+                <div class="form-group">
+                    <label for="lead-nome">Nome *</label>
+                    <input type="text" id="lead-nome" name="Nome" required placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="lead-telefone">Telefone *</label>
+                    <input type="tel" id="lead-telefone" name="Telefone" required placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group">
+                    <label for="lead-email">E-mail *</label>
+                    <input type="email" id="lead-email" name="E-mail" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="lead-assunto">Assunto (Opcional)</label>
+                    <input type="text" id="lead-assunto" name="Mensagem" placeholder="Como podemos ajudar?">
+                </div>
+                <button type="submit" class="btn btn-primary btn-large btn-block" id="submit-lead">Enviar
+                    Mensagem</button>
+                <div id="form-msg" class="form-msg"></div>
+            </form>
+        </div>
+    </div>
 </body>
 
 </html>
