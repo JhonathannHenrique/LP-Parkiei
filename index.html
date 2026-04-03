@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkiei</title>
+    <meta name="description"
+        content="O sistema WEB e APP Parkiei ajuda você a encontrar vagas de estacionamento livres perto da sua localização ou do seu destino. A solução definitiva para o congestionamento na cidade.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Script do Google Model Viewer para arquivos .glb -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <img src="logo.jpeg" alt="Parkiei Logo" class="logo-img">
+            </a>
+
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <i class="ph ph-list"></i>
+            </button>
+
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link">Início</a>
+                <a href="#features" class="nav-link">Funcionalidades</a>
+                <a href="#technology" class="nav-link">Tecnologia</a>
+                <a href="#download" class="btn btn-primary btn-small">Baixar App</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero section">
+            <div class="hero-bg-glow"></div>
+            <div class="container hero-container grid-2-col">
+                <div class="hero-content animate-on-scroll">
+                    <div class="badge">A Revolução da Mobilidade</div>
+                    <h1 class="hero-title">Chegue ao seu destino.<br><span class="text-gradient">Sem stress com
+                            estacionamento.</span></h1>
+                    <p class="hero-subtitle">
+                        O Parkiei é um sistema inovador que mapeia vagas livres em tempo real. Veja opções do mais
+                        próximo ao mais distante, ou encontre vagas perto do seu destino final.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#features" class="btn btn-primary">Conheça o Sistema</a>
+                        <a href="#technology" class="btn btn-secondary">Veja a Tecnologia <i
+                                class="ph ph-arrow-right"></i></a>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Tempo Otimizado</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">-30%</span>
+                            <span class="stat-label">Congestionamento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual animate-on-scroll delay-1">
+                    <div class="glass-card mockup-card">
+                        <div class="mockup-header">
+                            <div class="mockup-dot red"></div>
+                            <div class="mockup-dot yellow"></div>
+                            <div class="mockup-dot green"></div>
+                            <div class="mockup-title">Parkiei Web App</div>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="map-placeholder">
+                                <div class="pulse-marker user-location">
+                                    <i class="ph-fill ph-user"></i>
+                                </div>
+                                <div class="pulse-marker parking-spot free spot-1">
+                                    <span>Livre (150m)</span>
+                                </div>
+                                <div class="pulse-marker parking-spot free spot-2">
+                                    <span>Livre (300m)</span>
+                                </div>
+                                <div class="pulse-marker parking-spot occupied spot-3">
+                                    <span>Ocupado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features section">
+            <div class="container">
+                <div class="section-header animate-on-scroll">
+                    <h2 class="section-title">A Solução para o <span class="text-gradient">Trânsito da Cidade</span>
+                    </h2>
+                    <p class="section-description">A busca por estacionamento é um dos maiores gargalos urbanos. O
+                        Parkiei resolve isso de forma inteligente e direta.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card glass-card animate-on-scroll delay-1">
+                        <div class="feature-icon">
+                            <i class="ph ph-radar"></i>
+                        </div>
+                        <h3 class="feature-title">Busca por Raio</h3>
+                        <p class="feature-text">Encontre vagas livres ordenadas da mais próxima à mais distante da sua
+                            localização atual. Não perca tempo rodando no quarteirão.</p>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll delay-2">
+                        <div class="feature-icon">
+                            <i class="ph ph-map-pin-line"></i>
+                        </div>
+                        <h3 class="feature-title">Busca por Destino</h3>
+                        <p class="feature-text">Vai para um lugar específico? Digite o destino final e o sistema
+                            mostrará os estacionamentos com vagas livres mais próximos de onde você quer chegar.</p>
+                    </div>
+
+                    <div class="feature-card glass-card animate-on-scroll delay-3">
+                        <div class="feature-icon">
+                            <i class="ph ph-traffic-signal"></i>
+                        </div>
+                        <h3 class="feature-title">Redução de Trânsito</h3>
+                        <p class="feature-text">Cerca de 30% do trânsito nas cidades é causado por motoristas procurando
+                            vagas. Direcionar os carros para vagas livres melhora o fluxo de toda a cidade.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section id="technology" class="technology section tech-background-section">
+            <div class="tech-visual-bg">
+                <!-- Modelo 3D Local (.glb) -->
+                <div class="model-viewer-wrapper">
+                    <model-viewer src="modelagem3D.glb" 
+                                  auto-rotate 
+                                  camera-controls 
+                                  shadow-intensity="1" 
+                                  environment-image="neutral" 
+                                  exposure="1" 
+                                  disable-zoom
+                                  style="width: 100%; height: 100%; background-color: transparent; outline: none;">
+                    </model-viewer>
+                </div>
+                <div class="tech-bg-overlay"></div>
+            </div>
+
+            <div class="container tech-content-container">
+                <div class="tech-content glass-card animate-on-scroll tech-overlay-card">
+                    <div class="badge">Hardware Acessível</div>
+                    <h2 class="section-title">Monitoramento de Baixo Custo com <span
+                            class="text-gradient">ESP32-Cam</span></h2>
+                    <p class="tech-description">
+                        O coração do Parkiei no mundo físico é a placa ESP32-Cam. Uma tecnologia extremamente acessível
+                        e escalável que funciona perfeitamente para monitorar a disponibilidade das vagas em tempo real.
+                    </p>
+                    <ul class="tech-list">
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Baixo Custo de Implantação:</strong> Sensores acessíveis permitem instalar o
+                                sistema em redes imensas de estacionamentos sem gastos exorbitantes.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="ph-fill ph-check-circle"></i>
+                            <div>
+                                <strong>Processamento Eficiente:</strong> Capture imagens e envie dados diretamente para
+                                a nuvem usando o Wi-Fi integrado da placa.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="download" class="cta-section section text-center">
+            <div class="container animate-on-scroll">
+                <div class="cta-box glass-card">
+                    <h2 class="cta-title">Pronto para transformar sua operação?</h2>
+                    <p class="cta-text">Junte-se à rede Parkiei hoje e faça parte da solução para uma mobilidade urbana
+                        mais inteligente.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-primary btn-large">Acessar Web App</a>
+                        <a href="#" class="btn btn-secondary btn-large">Falar com Consultor</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content grid-2-col">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="logo.jpeg" alt="Parkiei Logo" class="logo-img">
+                    </a>
+                    <p class="footer-description">A solução inovadora para gestão e localização de vagas de
+                        estacionamento utilizando tecnologia de baixo custo.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Parkiei. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+
+</body>
+
+</html>
